@@ -10,8 +10,8 @@ maven-build:
   java-versions: '["25","27"]'
   java-version: '25'
   enable-snapshot-deploy: true
-  maven-profiles-snapshot: 'release-snapshot,javadoc-mm-reporting'
-  maven-profiles-release: 'release,javadoc-mm-reporting'
+  maven-profiles-snapshot: 'release-snapshot'
+  maven-profiles-release: 'release'
   npm-cache: false
 
 sonar:
