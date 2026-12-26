@@ -83,7 +83,7 @@ public class PortalMenu extends NavigationMenuItemContainerImpl {
         children.add(new NavigationMenuItemSeparatorImpl(i++));
         children.add(new PortalTemplatesMenuItem(i++));
         children.add(new ConnectionMetadataMenuItem(i++));
-        children.add(new ErrorHandlingMenuItem(i++));
+        children.add(new ErrorHandlingMenuItem(i));
         super.setChildren(CollectionLiterals.immutableList(children));
     }
 

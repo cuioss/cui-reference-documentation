@@ -51,14 +51,24 @@ public class CuiIconsOverviewPageBean implements Serializable {
     @Serial
     private static final long serialVersionUID = -6584517051621040849L;
 
-    @Inject
-    MessageProducer messageProducer;
+    private MessageProducer messageProducer;
 
-    @Inject
-    FacesContext facesContext;
+    private FacesContext facesContext;
 
     @Getter
     private List<String> data;
+
+    /**
+     * CDI proxy constructor.
+     */
+    protected CuiIconsOverviewPageBean() {
+    }
+
+    @Inject
+    public CuiIconsOverviewPageBean(MessageProducer messageProducer, FacesContext facesContext) {
+        this.messageProducer = messageProducer;
+        this.facesContext = facesContext;
+    }
 
     @PostConstruct
     public void initBean() {

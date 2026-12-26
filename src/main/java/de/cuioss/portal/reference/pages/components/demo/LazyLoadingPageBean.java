@@ -30,6 +30,7 @@ import lombok.ToString;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -46,11 +47,21 @@ public class LazyLoadingPageBean extends BaseLazyLoadingRequest<List<String>> im
 
     private static final CuiLogger LOGGER = new CuiLogger(LazyLoadingPageBean.class);
 
-    @Inject
-    LazyLoadingViewController viewController;
+    private LazyLoadingViewController viewController;
 
     @Getter
     private List<String> content;
+
+    /**
+     * CDI proxy constructor.
+     */
+    protected LazyLoadingPageBean() {
+    }
+
+    @Inject
+    public LazyLoadingPageBean(LazyLoadingViewController viewController) {
+        this.viewController = viewController;
+    }
 
     public void startInitialize() {
         // cui-rewrite:disable CuiLogRecordPatternRecipe
@@ -63,7 +74,7 @@ public class LazyLoadingPageBean extends BaseLazyLoadingRequest<List<String>> im
     @Override
     public ResultObject<List<String>> backendRequest() {
         // cui-rewrite:disable CuiLogRecordPatternRecipe
-        LOGGER.info("Entering BackendRequest at %s", LocalDateTime.now());
+        LOGGER.info("Entering BackendRequest at %s", LocalDateTime.now(ZoneId.systemDefault()));
         try {
             TimeUnit.SECONDS.sleep(10);
         } catch (InterruptedException e) {
@@ -72,7 +83,7 @@ public class LazyLoadingPageBean extends BaseLazyLoadingRequest<List<String>> im
             Thread.currentThread().interrupt();
         }
         // cui-rewrite:disable CuiLogRecordPatternRecipe
-        LOGGER.info("Leaving BackendRequest at %s", LocalDateTime.now());
+        LOGGER.info("Leaving BackendRequest at %s", LocalDateTime.now(ZoneId.systemDefault()));
         return new ResultObject<>(mutableList("A", "B", "C"), ResultState.VALID);
     }
 

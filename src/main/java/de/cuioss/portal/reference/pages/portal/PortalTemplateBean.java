@@ -42,15 +42,27 @@ public class PortalTemplateBean implements Serializable {
     @Serial
     private static final long serialVersionUID = 638283726301069378L;
 
+    // Fixed places in the jars and in the facelets, nothing to configure: java:S1075
+    @SuppressWarnings("java:S1075")
     private static final String TEMPLATE_BASE_PATH = "/META-INF/templates/portal/";
+    @SuppressWarnings("java:S1075")
     private static final String TEMPLATE_USAGE_PATH = "/templates/";
 
-    @Inject
-    @PortalTemplateDescriptor
-    PortalCoreTemplates portalTemplates;
+    private PortalCoreTemplates portalTemplates;
 
     @Getter
     private List<TemplateDescriptor> templateDescriptor;
+
+    /**
+     * CDI proxy constructor.
+     */
+    protected PortalTemplateBean() {
+    }
+
+    @Inject
+    public PortalTemplateBean(@PortalTemplateDescriptor PortalCoreTemplates portalTemplates) {
+        this.portalTemplates = portalTemplates;
+    }
 
     /**
      *

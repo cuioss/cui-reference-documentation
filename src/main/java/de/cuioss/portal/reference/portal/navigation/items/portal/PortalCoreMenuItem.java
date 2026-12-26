@@ -72,7 +72,7 @@ public class PortalCoreMenuItem extends NavigationMenuItemContainerImpl {
         children.add(new LocaleHandlingMenuItem(i));
         i++;
         children.add(new I18nMessagesMenuItem(i++));
-        children.add(new PortalResourceBundlesMenuItem(i++));
+        children.add(new PortalResourceBundlesMenuItem(i));
 
         super.setChildren(CollectionLiterals.immutableList(children));
     }

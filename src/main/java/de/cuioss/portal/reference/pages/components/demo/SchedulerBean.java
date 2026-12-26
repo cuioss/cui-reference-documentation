@@ -25,6 +25,7 @@ import org.primefaces.model.DefaultScheduleModel;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 import static de.cuioss.test.generator.Generators.letterStrings;
 
@@ -42,8 +43,9 @@ public class SchedulerBean implements Serializable {
     public void init() {
         var event = new DefaultScheduleEvent<String>();
         event.setData(letterStrings(5, 20).next());
-        event.setStartDate(LocalDateTime.now().minusDays(1));
-        event.setEndDate(LocalDateTime.now().minusDays(1).plusHours(1));
+        var start = LocalDateTime.now(ZoneId.systemDefault()).minusDays(1);
+        event.setStartDate(start);
+        event.setEndDate(start.plusHours(1));
 
         schedule.addEvent(event);
     }

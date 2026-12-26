@@ -61,8 +61,18 @@ public class SwitchDemoBean implements Serializable, ValueChangeListener {
     @Setter
     private Boolean switchPrimeFaces = Boolean.FALSE;
 
+    private MessageProducer messageProducer;
+
+    /**
+     * CDI proxy constructor.
+     */
+    protected SwitchDemoBean() {
+    }
+
     @Inject
-    MessageProducer messageProducer;
+    public SwitchDemoBean(MessageProducer messageProducer) {
+        this.messageProducer = messageProducer;
+    }
 
     @Override
     public void processValueChange(final ValueChangeEvent event) throws AbortProcessingException {
@@ -75,8 +85,8 @@ public class SwitchDemoBean implements Serializable, ValueChangeListener {
             FacesMessage.SEVERITY_INFO);
     }
 
-    public void ajaxValueChangeListener(AjaxBehaviorEvent notUse) {
-        messageProducer.addGlobalMessage("AjaxBehaviorEvent fired. New Value: " + switchFAjaxListener.toString(),
+    public void ajaxValueChangeListener(AjaxBehaviorEvent event) {
+        messageProducer.addGlobalMessage("AjaxBehaviorEvent fired by '" + event.getComponent().getId() + "'. New Value: " + switchFAjaxListener,
             FacesMessage.SEVERITY_INFO);
     }
 

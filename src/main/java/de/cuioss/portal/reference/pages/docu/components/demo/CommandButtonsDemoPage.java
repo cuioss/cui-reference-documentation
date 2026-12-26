@@ -37,14 +37,26 @@ public class CommandButtonsDemoPage implements Serializable {
     @Serial
     private static final long serialVersionUID = -6837081477839627383L;
 
-    @Inject
-    ResourceBundleWrapper resourceBundle;
+    private ResourceBundleWrapper resourceBundle;
+
+    private FacesContext facesContext;
+
+    private MessageProducer messageProducer;
+
+    /**
+     * CDI proxy constructor.
+     */
+    protected CommandButtonsDemoPage() {
+    }
 
     @Inject
-    FacesContext facesContext;
-
-    @Inject
-    MessageProducer messageProducer;
+    public CommandButtonsDemoPage(ResourceBundleWrapper resourceBundle,
+        FacesContext facesContext,
+        MessageProducer messageProducer) {
+        this.resourceBundle = resourceBundle;
+        this.facesContext = facesContext;
+        this.messageProducer = messageProducer;
+    }
 
     public void executeActionWithSuccess() {
         var facesMessage = new FacesMessage("Success", "Well done!");

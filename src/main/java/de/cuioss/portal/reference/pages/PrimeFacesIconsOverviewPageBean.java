@@ -54,11 +54,21 @@ public class PrimeFacesIconsOverviewPageBean implements Serializable {
     @Getter
     private List<String> data;
 
-    @Inject
-    FacesContext facesContext;
+    private FacesContext facesContext;
+
+    private MessageProducer messageProducer;
+
+    /**
+     * CDI proxy constructor.
+     */
+    protected PrimeFacesIconsOverviewPageBean() {
+    }
 
     @Inject
-    MessageProducer messageProducer;
+    public PrimeFacesIconsOverviewPageBean(FacesContext facesContext, MessageProducer messageProducer) {
+        this.facesContext = facesContext;
+        this.messageProducer = messageProducer;
+    }
 
     @PostConstruct
     public void initBean() {

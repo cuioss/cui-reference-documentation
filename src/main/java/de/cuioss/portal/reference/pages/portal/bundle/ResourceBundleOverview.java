@@ -48,8 +48,18 @@ public class ResourceBundleOverview implements Serializable {
     @Getter
     private List<BundleDescripor> descriptors;
 
+    private ResourceBundleRegistry bundleRegistry;
+
+    /**
+     * CDI proxy constructor.
+     */
+    protected ResourceBundleOverview() {
+    }
+
     @Inject
-    ResourceBundleRegistry bundleRegistry;
+    public ResourceBundleOverview(ResourceBundleRegistry bundleRegistry) {
+        this.bundleRegistry = bundleRegistry;
+    }
 
     /**
      * reads the configured {@link ResourceBundle}s

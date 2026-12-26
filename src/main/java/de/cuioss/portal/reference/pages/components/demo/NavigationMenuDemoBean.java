@@ -62,6 +62,27 @@ public class NavigationMenuDemoBean implements Serializable {
     @Getter
     private final List<NavigationMenuItem> navItems = new ArrayList<>();
 
+    private AccountMenuItem accountMenu;
+
+    private UserMenuItem userMenu;
+
+    private LogoutMenuItem logout;
+
+    /**
+     * CDI proxy constructor.
+     */
+    protected NavigationMenuDemoBean() {
+    }
+
+    @Inject
+    public NavigationMenuDemoBean(@PortalMenuItem AccountMenuItem accountMenu,
+        @PortalMenuItem UserMenuItem userMenu,
+        @PortalMenuItem LogoutMenuItem logout) {
+        this.accountMenu = accountMenu;
+        this.userMenu = userMenu;
+        this.logout = logout;
+    }
+
     /**
      * Initialize the {@link NavigationMenuItem}s
      */
@@ -69,18 +90,6 @@ public class NavigationMenuDemoBean implements Serializable {
     public void init() {
         navItems.add(getNavDemoItem());
     }
-
-    @Inject
-    @PortalMenuItem
-    AccountMenuItem accountMenu;
-
-    @Inject
-    @PortalMenuItem
-    UserMenuItem userMenu;
-
-    @Inject
-    @PortalMenuItem
-    LogoutMenuItem logout;
 
     /**
      * @return NavigationMenuItem

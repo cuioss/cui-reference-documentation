@@ -100,7 +100,7 @@ public class CuiComponentsMenu extends NavigationMenuItemContainerImpl {
         children.add(new CuiToolbarMenuItem(i++));
         children.add(new CuiInputGuardedMenuItem(i++));
         children.add(new JqPlotMenuItem(i++));
-        children.add(new CuiDashboardMenuItem(i++));
+        children.add(new CuiDashboardMenuItem(i));
 
         Collections.sort(children);
         super.setChildren(CollectionLiterals.immutableList(children));

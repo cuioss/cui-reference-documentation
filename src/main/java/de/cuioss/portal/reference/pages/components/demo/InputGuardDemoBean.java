@@ -44,8 +44,7 @@ public class InputGuardDemoBean implements Serializable {
     @Serial
     private static final long serialVersionUID = 201827856732556695L;
 
-    @Inject
-    MessageProducer messageProducer;
+    private MessageProducer messageProducer;
 
     @Getter
     @Setter
@@ -69,6 +68,17 @@ public class InputGuardDemoBean implements Serializable {
 
     @Getter
     private List<LabeledDynamicField<?>> inputList;
+
+    /**
+     * CDI proxy constructor. Public, because the property test creates the bean with it.
+     */
+    public InputGuardDemoBean() {
+    }
+
+    @Inject
+    public InputGuardDemoBean(MessageProducer messageProducer) {
+        this.messageProducer = messageProducer;
+    }
 
     @PostConstruct
     public void initBean() {

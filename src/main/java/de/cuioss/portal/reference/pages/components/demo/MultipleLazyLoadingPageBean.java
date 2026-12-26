@@ -45,8 +45,7 @@ public class MultipleLazyLoadingPageBean extends BaseLazyLoadingRequest<List<Str
 
     private static final CuiLogger LOGGER = new CuiLogger(MultipleLazyLoadingPageBean.class);
 
-    @Inject
-    LazyLoadingViewController viewController;
+    private LazyLoadingViewController viewController;
 
     @Getter
     private List<String> content;
@@ -54,6 +53,17 @@ public class MultipleLazyLoadingPageBean extends BaseLazyLoadingRequest<List<Str
     @Getter
     @Setter
     private String selected;
+
+    /**
+     * CDI proxy constructor.
+     */
+    protected MultipleLazyLoadingPageBean() {
+    }
+
+    @Inject
+    public MultipleLazyLoadingPageBean(LazyLoadingViewController viewController) {
+        this.viewController = viewController;
+    }
 
     public String initViewAction() {
         viewController.startRequest(this);

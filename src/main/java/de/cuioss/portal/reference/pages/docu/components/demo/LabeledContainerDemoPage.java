@@ -27,6 +27,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Locale;
 
 import static de.cuioss.tools.collect.CollectionLiterals.mutableList;
 
@@ -71,7 +72,7 @@ public class LabeledContainerDemoPage implements Serializable {
     }
 
     public List<String> autocomplete(String query) {
-        return list;
+        return list.stream().filter(entry -> entry.contains(query.toLowerCase(Locale.ROOT))).toList();
     }
 
     /**
