@@ -16,7 +16,7 @@ maven-build:
 
 sonar:
   project-key: cuioss_cui-reference-documentation
-  enabled: false
+  enabled: true
   skip-on-dependabot: true
 
 pages:
