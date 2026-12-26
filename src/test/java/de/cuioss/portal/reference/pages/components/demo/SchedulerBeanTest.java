@@ -21,8 +21,6 @@ import jakarta.inject.Inject;
 import lombok.Getter;
 import org.junit.jupiter.api.Test;
 
-import java.time.Duration;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @EnablePortalUiEnvironment
@@ -36,6 +34,6 @@ class SchedulerBeanTest extends AbstractPageBeanTest<SchedulerBean> {
     void shouldProvideAnEventOfOneHour() {
         assertEquals(1, underTest.getSchedule().getEventCount());
         var event = underTest.getSchedule().getEvents().getFirst();
-        assertEquals(Duration.ofHours(1), Duration.between(event.getStartDate(), event.getEndDate()));
+        assertEquals(event.getStartDate().plusHours(1), event.getEndDate());
     }
 }

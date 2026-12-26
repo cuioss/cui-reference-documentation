@@ -24,8 +24,10 @@ import jakarta.faces.event.ValueChangeEvent;
 import jakarta.faces.event.ValueChangeListener;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -36,6 +38,8 @@ import java.io.Serializable;
 @Named
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class SwitchDemoBean implements Serializable, ValueChangeListener {
 
     @Serial
@@ -62,12 +66,6 @@ public class SwitchDemoBean implements Serializable, ValueChangeListener {
     private Boolean switchPrimeFaces = Boolean.FALSE;
 
     private MessageProducer messageProducer;
-
-    /**
-     * CDI proxy constructor.
-     */
-    protected SwitchDemoBean() {
-    }
 
     @Inject
     public SwitchDemoBean(MessageProducer messageProducer) {

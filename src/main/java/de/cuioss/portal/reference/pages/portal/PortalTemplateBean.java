@@ -21,8 +21,10 @@ import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.io.Serial;
@@ -37,6 +39,8 @@ import java.util.List;
 @ApplicationScoped
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class PortalTemplateBean implements Serializable {
 
     @Serial
@@ -52,12 +56,6 @@ public class PortalTemplateBean implements Serializable {
 
     @Getter
     private List<TemplateDescriptor> templateDescriptor;
-
-    /**
-     * CDI proxy constructor.
-     */
-    protected PortalTemplateBean() {
-    }
 
     @Inject
     public PortalTemplateBean(@PortalTemplateDescriptor PortalCoreTemplates portalTemplates) {

@@ -40,8 +40,10 @@ import jakarta.faces.validator.ValidatorException;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -58,6 +60,8 @@ import static de.cuioss.tools.collect.CollectionLiterals.immutableSet;
 @ViewScoped
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class TagDataProvider implements Serializable {
 
     @Serial
@@ -105,12 +109,6 @@ public class TagDataProvider implements Serializable {
                 .build();
         }
     };
-
-    /**
-     * CDI proxy constructor.
-     */
-    protected TagDataProvider() {
-    }
 
     @Inject
     public TagDataProvider(MessageProducer messageProducer) {

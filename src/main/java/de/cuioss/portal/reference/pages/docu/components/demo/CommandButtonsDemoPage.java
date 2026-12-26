@@ -22,7 +22,9 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.io.Serial;
@@ -32,6 +34,8 @@ import java.io.Serializable;
 @ApplicationScoped
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class CommandButtonsDemoPage implements Serializable {
 
     @Serial
@@ -42,12 +46,6 @@ public class CommandButtonsDemoPage implements Serializable {
     private FacesContext facesContext;
 
     private MessageProducer messageProducer;
-
-    /**
-     * CDI proxy constructor.
-     */
-    protected CommandButtonsDemoPage() {
-    }
 
     @Inject
     public CommandButtonsDemoPage(ResourceBundleWrapper resourceBundle,

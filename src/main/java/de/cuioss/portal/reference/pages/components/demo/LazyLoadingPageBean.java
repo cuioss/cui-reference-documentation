@@ -23,8 +23,10 @@ import de.cuioss.uimodel.result.ResultState;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.io.Serial;
@@ -40,6 +42,8 @@ import static de.cuioss.tools.collect.CollectionLiterals.mutableList;
 @Named
 @ToString
 @EqualsAndHashCode(callSuper = true)
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class LazyLoadingPageBean extends BaseLazyLoadingRequest<List<String>> implements Serializable {
 
     @Serial
@@ -51,12 +55,6 @@ public class LazyLoadingPageBean extends BaseLazyLoadingRequest<List<String>> im
 
     @Getter
     private List<String> content;
-
-    /**
-     * CDI proxy constructor.
-     */
-    protected LazyLoadingPageBean() {
-    }
 
     @Inject
     public LazyLoadingPageBean(LazyLoadingViewController viewController) {

@@ -30,6 +30,8 @@ import java.io.Serializable;
 @SessionScoped
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class WizardDemoBean implements Serializable {
 
     @Serial
@@ -44,12 +46,6 @@ public class WizardDemoBean implements Serializable {
     @Setter
     @Getter
     private boolean skip;
-
-    /**
-     * CDI proxy constructor.
-     */
-    protected WizardDemoBean() {
-    }
 
     @Inject
     public WizardDemoBean(MessageProducer messageProducer) {

@@ -28,8 +28,10 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.io.Serial;
@@ -48,6 +50,8 @@ import static de.cuioss.tools.collect.CollectionLiterals.immutableList;
 @SessionScoped
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class NavigationMenuDemoBean implements Serializable {
 
     @Serial
@@ -67,12 +71,6 @@ public class NavigationMenuDemoBean implements Serializable {
     private UserMenuItem userMenu;
 
     private LogoutMenuItem logout;
-
-    /**
-     * CDI proxy constructor.
-     */
-    protected NavigationMenuDemoBean() {
-    }
 
     @Inject
     public NavigationMenuDemoBean(@PortalMenuItem AccountMenuItem accountMenu,

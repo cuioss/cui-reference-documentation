@@ -19,6 +19,9 @@ import de.cuioss.portal.ui.test.junit5.EnablePortalUiEnvironment;
 import de.cuioss.portal.ui.test.tests.AbstractPageBeanTest;
 import jakarta.inject.Inject;
 import lombok.Getter;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnablePortalUiEnvironment
 class PanelDemoProviderTest extends AbstractPageBeanTest<PanelDemoProvider> {
@@ -26,4 +29,14 @@ class PanelDemoProviderTest extends AbstractPageBeanTest<PanelDemoProvider> {
     @Inject
     @Getter
     PanelDemoProvider underTest;
+
+    @Test
+    void shouldTellTheTimeOfTheCall() {
+        // An interrupted thread does not wait for the simulated delay
+        Thread.currentThread().interrupt();
+        var data = underTest.getData();
+        assertTrue(Thread.interrupted());
+
+        assertTrue(data.matches("Delayed data, called at: \\d{2}:\\d{2}.*"), data);
+    }
 }

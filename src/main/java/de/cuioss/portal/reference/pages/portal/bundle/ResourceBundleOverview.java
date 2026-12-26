@@ -21,8 +21,10 @@ import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.io.Serial;
@@ -40,6 +42,8 @@ import java.util.ResourceBundle;
 @ApplicationScoped
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class ResourceBundleOverview implements Serializable {
 
     @Serial
@@ -49,12 +53,6 @@ public class ResourceBundleOverview implements Serializable {
     private List<BundleDescripor> descriptors;
 
     private ResourceBundleRegistry bundleRegistry;
-
-    /**
-     * CDI proxy constructor.
-     */
-    protected ResourceBundleOverview() {
-    }
 
     @Inject
     public ResourceBundleOverview(ResourceBundleRegistry bundleRegistry) {

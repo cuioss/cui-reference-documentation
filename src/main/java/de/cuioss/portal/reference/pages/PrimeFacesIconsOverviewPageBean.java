@@ -21,8 +21,10 @@ import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.io.Serial;
@@ -36,6 +38,8 @@ import java.util.List;
 @RequestScoped
 @ToString
 @EqualsAndHashCode
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class PrimeFacesIconsOverviewPageBean implements Serializable {
 
     private static final String CSS_BEFORE = ":before";
@@ -57,12 +61,6 @@ public class PrimeFacesIconsOverviewPageBean implements Serializable {
     private FacesContext facesContext;
 
     private MessageProducer messageProducer;
-
-    /**
-     * CDI proxy constructor.
-     */
-    protected PrimeFacesIconsOverviewPageBean() {
-    }
 
     @Inject
     public PrimeFacesIconsOverviewPageBean(FacesContext facesContext, MessageProducer messageProducer) {
