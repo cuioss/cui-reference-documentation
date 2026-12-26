@@ -24,8 +24,10 @@ import jakarta.faces.event.ValueChangeEvent;
 import jakarta.faces.event.ValueChangeListener;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -36,6 +38,8 @@ import java.io.Serializable;
 @Named
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class SwitchDemoBean implements Serializable, ValueChangeListener {
 
     @Serial
@@ -61,8 +65,12 @@ public class SwitchDemoBean implements Serializable, ValueChangeListener {
     @Setter
     private Boolean switchPrimeFaces = Boolean.FALSE;
 
+    private MessageProducer messageProducer;
+
     @Inject
-    MessageProducer messageProducer;
+    public SwitchDemoBean(MessageProducer messageProducer) {
+        this.messageProducer = messageProducer;
+    }
 
     @Override
     public void processValueChange(final ValueChangeEvent event) throws AbortProcessingException {
@@ -75,8 +83,8 @@ public class SwitchDemoBean implements Serializable, ValueChangeListener {
             FacesMessage.SEVERITY_INFO);
     }
 
-    public void ajaxValueChangeListener(AjaxBehaviorEvent notUse) {
-        messageProducer.addGlobalMessage("AjaxBehaviorEvent fired. New Value: " + switchFAjaxListener.toString(),
+    public void ajaxValueChangeListener(AjaxBehaviorEvent event) {
+        messageProducer.addGlobalMessage("AjaxBehaviorEvent fired by '" + event.getComponent().getId() + "'. New Value: " + switchFAjaxListener,
             FacesMessage.SEVERITY_INFO);
     }
 

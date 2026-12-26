@@ -24,7 +24,12 @@ import lombok.ToString;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.*;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.SortedSet;
+import java.util.TreeSet;
 
 @Named
 @SessionScoped
@@ -37,17 +42,17 @@ public class NotificationBoxHandler implements Serializable {
     @Serial
     private static final long serialVersionUID = 4046443512030148754L;
 
-    private final SortedSet<Date> dismissCalls = new TreeSet<>(Comparator.comparingLong(Date::getTime));
+    private final SortedSet<ZonedDateTime> dismissCalls = new TreeSet<>();
 
     public void dismissedListener(final ModelPayloadEvent dismissEvent) {
         LOGGER.debug("Dismiss called '%s'", dismissEvent);
-        dismissCalls.add(new Date());
+        dismissCalls.add(ZonedDateTime.now(ZoneId.systemDefault()));
         if (dismissCalls.size() > 5) {
             dismissCalls.remove(dismissCalls.getFirst());
         }
     }
 
-    public List<Date> getDismissCalls() {
+    public List<ZonedDateTime> getDismissCalls() {
         return new ArrayList<>(dismissCalls);
     }
 

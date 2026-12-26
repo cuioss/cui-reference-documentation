@@ -27,6 +27,7 @@ import lombok.ToString;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
 /**
@@ -66,6 +67,6 @@ public class PanelDemoProvider implements Serializable {
             Thread.currentThread().interrupt();
         }
         LOGGER.debug("Delivering delayed data.");
-        return "Delayed data, called at: " + LocalDateTime.now().format(DateTimeFormatter.ISO_TIME);
+        return "Delayed data, called at: " + LocalDateTime.now(ZoneId.systemDefault()).format(DateTimeFormatter.ISO_TIME);
     }
 }

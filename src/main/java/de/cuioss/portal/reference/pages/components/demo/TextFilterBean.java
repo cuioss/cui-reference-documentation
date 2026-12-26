@@ -31,7 +31,6 @@ import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-import java.util.stream.Collectors;
 
 import static de.cuioss.tools.collect.CollectionLiterals.mutableList;
 
@@ -68,7 +67,7 @@ public class TextFilterBean implements Serializable {
             content = sampleContent;
         } else {
             content = sampleContent.stream().filter(sample -> sample.toLowerCase().contains(filter.toLowerCase()))
-                .collect(Collectors.toList());
+                .toList();
         }
     }
 

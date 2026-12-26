@@ -21,8 +21,10 @@ import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.io.Serial;
@@ -37,20 +39,28 @@ import java.util.List;
 @ApplicationScoped
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class PortalTemplateBean implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 638283726301069378L;
 
+    // Fixed places in the jars and in the facelets, nothing to configure: java:S1075
+    @SuppressWarnings("java:S1075")
     private static final String TEMPLATE_BASE_PATH = "/META-INF/templates/portal/";
+    @SuppressWarnings("java:S1075")
     private static final String TEMPLATE_USAGE_PATH = "/templates/";
 
-    @Inject
-    @PortalTemplateDescriptor
-    PortalCoreTemplates portalTemplates;
+    private PortalCoreTemplates portalTemplates;
 
     @Getter
     private List<TemplateDescriptor> templateDescriptor;
+
+    @Inject
+    public PortalTemplateBean(@PortalTemplateDescriptor PortalCoreTemplates portalTemplates) {
+        this.portalTemplates = portalTemplates;
+    }
 
     /**
      *

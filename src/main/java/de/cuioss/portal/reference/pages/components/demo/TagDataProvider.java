@@ -40,8 +40,10 @@ import jakarta.faces.validator.ValidatorException;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -51,7 +53,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import static de.cuioss.tools.collect.CollectionLiterals.immutableSet;
 
@@ -59,6 +60,8 @@ import static de.cuioss.tools.collect.CollectionLiterals.immutableSet;
 @ViewScoped
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class TagDataProvider implements Serializable {
 
     @Serial
@@ -66,8 +69,7 @@ public class TagDataProvider implements Serializable {
 
     private static final CuiLogger LOGGER = new CuiLogger(TagDataProvider.class);
 
-    @Inject
-    MessageProducer messageProducer;
+    private MessageProducer messageProducer;
 
     private List<String> firstNames;
 
@@ -107,6 +109,11 @@ public class TagDataProvider implements Serializable {
                 .build();
         }
     };
+
+    @Inject
+    public TagDataProvider(MessageProducer messageProducer) {
+        this.messageProducer = messageProducer;
+    }
 
     /**
      *
@@ -167,7 +174,7 @@ public class TagDataProvider implements Serializable {
     public void valueChange(final ValueChangeEvent changeEvent) {
         @SuppressWarnings("unchecked") final var result = (Set<ConceptKeyType>) changeEvent.getNewValue();
         final List<String> names = result.stream().map(type -> type.getResolved(Locale.getDefault()))
-            .collect(Collectors.toList());
+            .toList();
         messageProducer.addGlobalMessage("ValueChange=" + Joiner.on(" ").join(names), FacesMessage.SEVERITY_INFO);
     }
 

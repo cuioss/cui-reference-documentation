@@ -28,8 +28,10 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.io.Serial;
@@ -48,6 +50,8 @@ import static de.cuioss.tools.collect.CollectionLiterals.immutableList;
 @SessionScoped
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class NavigationMenuDemoBean implements Serializable {
 
     @Serial
@@ -62,6 +66,21 @@ public class NavigationMenuDemoBean implements Serializable {
     @Getter
     private final List<NavigationMenuItem> navItems = new ArrayList<>();
 
+    private AccountMenuItem accountMenu;
+
+    private UserMenuItem userMenu;
+
+    private LogoutMenuItem logout;
+
+    @Inject
+    public NavigationMenuDemoBean(@PortalMenuItem AccountMenuItem accountMenu,
+        @PortalMenuItem UserMenuItem userMenu,
+        @PortalMenuItem LogoutMenuItem logout) {
+        this.accountMenu = accountMenu;
+        this.userMenu = userMenu;
+        this.logout = logout;
+    }
+
     /**
      * Initialize the {@link NavigationMenuItem}s
      */
@@ -69,18 +88,6 @@ public class NavigationMenuDemoBean implements Serializable {
     public void init() {
         navItems.add(getNavDemoItem());
     }
-
-    @Inject
-    @PortalMenuItem
-    AccountMenuItem accountMenu;
-
-    @Inject
-    @PortalMenuItem
-    UserMenuItem userMenu;
-
-    @Inject
-    @PortalMenuItem
-    LogoutMenuItem logout;
 
     /**
      * @return NavigationMenuItem

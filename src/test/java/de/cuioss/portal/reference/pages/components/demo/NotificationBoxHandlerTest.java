@@ -15,10 +15,16 @@
  */
 package de.cuioss.portal.reference.pages.components.demo;
 
+import de.cuioss.jsf.api.components.events.ModelPayloadEvent;
 import de.cuioss.portal.ui.test.junit5.EnablePortalUiEnvironment;
 import de.cuioss.portal.ui.test.tests.AbstractPageBeanTest;
+import jakarta.faces.component.html.HtmlOutputText;
 import jakarta.inject.Inject;
 import lombok.Getter;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @EnablePortalUiEnvironment
 class NotificationBoxHandlerTest extends AbstractPageBeanTest<NotificationBoxHandler> {
@@ -26,4 +32,19 @@ class NotificationBoxHandlerTest extends AbstractPageBeanTest<NotificationBoxHan
     @Inject
     @Getter
     NotificationBoxHandler underTest;
+
+    @Test
+    void shouldLogDismissCall() {
+        assertTrue(underTest.getDismissCalls().isEmpty());
+        underTest.dismissedListener(new ModelPayloadEvent(new HtmlOutputText(), "model"));
+        assertEquals(1, underTest.getDismissCalls().size());
+    }
+
+    @Test
+    void shouldKeepAtMostFiveDismissCalls() {
+        for (var i = 0; i < 20; i++) {
+            underTest.dismissedListener(new ModelPayloadEvent(new HtmlOutputText(), "model"));
+        }
+        assertTrue(underTest.getDismissCalls().size() <= 5);
+    }
 }

@@ -27,6 +27,7 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -39,13 +40,14 @@ import java.util.List;
 @Named
 @EqualsAndHashCode
 @ToString
+// The proxy of CDI and the property test need it
+@NoArgsConstructor
 public class InputGuardDemoBean implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 201827856732556695L;
 
-    @Inject
-    MessageProducer messageProducer;
+    private MessageProducer messageProducer;
 
     @Getter
     @Setter
@@ -69,6 +71,11 @@ public class InputGuardDemoBean implements Serializable {
 
     @Getter
     private List<LabeledDynamicField<?>> inputList;
+
+    @Inject
+    public InputGuardDemoBean(MessageProducer messageProducer) {
+        this.messageProducer = messageProducer;
+    }
 
     @PostConstruct
     public void initBean() {

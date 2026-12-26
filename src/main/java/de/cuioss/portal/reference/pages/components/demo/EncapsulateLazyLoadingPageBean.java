@@ -26,6 +26,7 @@ import lombok.ToString;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -60,7 +61,7 @@ public class EncapsulateLazyLoadingPageBean implements Serializable {
 
     public void initialize() {
         // cui-rewrite:disable CuiLogRecordPatternRecipe
-        LOGGER.info("Entering initialize at %s", LocalDateTime.now());
+        LOGGER.info("Entering initialize at %s", LocalDateTime.now(ZoneId.systemDefault()));
         try {
             TimeUnit.SECONDS.sleep(3);
             Preconditions.checkState(parentContainerRendered, "In case parent CC isn't rendered, this code shouldn't be invoked, otherwise wrong behaviour");
@@ -70,13 +71,13 @@ public class EncapsulateLazyLoadingPageBean implements Serializable {
             Thread.currentThread().interrupt();
         }
         // cui-rewrite:disable CuiLogRecordPatternRecipe
-        LOGGER.info("Leaving initialize at %s", LocalDateTime.now());
+        LOGGER.info("Leaving initialize at %s", LocalDateTime.now(ZoneId.systemDefault()));
         this.content = mutableList("A", "B", "C");
     }
 
     public void switchOverParentContainerRendered() {
         // cui-rewrite:disable CuiLogRecordPatternRecipe
-        LOGGER.info("Entering switchOverParentContainerRendered at %s", LocalDateTime.now());
+        LOGGER.info("Entering switchOverParentContainerRendered at %s", LocalDateTime.now(ZoneId.systemDefault()));
         this.parentContainerRendered = !parentContainerRendered;
     }
 }

@@ -21,8 +21,10 @@ import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.io.Serial;
@@ -36,6 +38,8 @@ import java.util.List;
 @RequestScoped
 @ToString
 @EqualsAndHashCode
+// The proxy of CDI needs it
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class CuiIconsOverviewPageBean implements Serializable {
 
     private static final String CSS_BEFORE = ":before";
@@ -51,14 +55,18 @@ public class CuiIconsOverviewPageBean implements Serializable {
     @Serial
     private static final long serialVersionUID = -6584517051621040849L;
 
-    @Inject
-    MessageProducer messageProducer;
+    private MessageProducer messageProducer;
 
-    @Inject
-    FacesContext facesContext;
+    private FacesContext facesContext;
 
     @Getter
     private List<String> data;
+
+    @Inject
+    public CuiIconsOverviewPageBean(MessageProducer messageProducer, FacesContext facesContext) {
+        this.messageProducer = messageProducer;
+        this.facesContext = facesContext;
+    }
 
     @PostConstruct
     public void initBean() {
